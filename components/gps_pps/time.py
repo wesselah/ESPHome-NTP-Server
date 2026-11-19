@@ -45,7 +45,12 @@ async def to_code(config):
     await cg.register_component(var, config)
 
     gps_parent = await cg.get_variable(config[CONF_GPS_ID])
-    cg.add(gps_parent.register_listener(var))
+    # ESPHome 2026.11+ sizes the GPS listener list at compile time; register via
+    # the helper so GPS_LISTENER_COUNT is defined. Older versions lack it.
+    if hasattr(gps, "register_listener"):
+        await gps.register_listener(gps_parent, var)
+    else:
+        cg.add(gps_parent.register_listener(var))
 
     pps_pin = await cg.gpio_pin_expression(config[CONF_PPS_PIN])
     cg.add(var.set_pps_pin(pps_pin))

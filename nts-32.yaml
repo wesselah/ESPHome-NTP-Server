@@ -15,7 +15,9 @@ ethernet:
   type: LAN8720
   mdc_pin: GPIO23
   mdio_pin: GPIO18
-  clk_mode: GPIO0_IN
+  clk:
+    mode: CLK_EXT_IN
+    pin: GPIO0
   phy_addr: 1
   power_pin: GPIO16
   use_address: ${plug_name}.hamnet.lan
