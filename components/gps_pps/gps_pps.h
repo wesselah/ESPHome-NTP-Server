@@ -25,7 +25,7 @@ class GPSPPSTime : public time::RealTimeClock, public gps::GPSListener {
   // Returns true when PPS-disciplined time is active and a pulse arrived recently
   bool is_synchronized() const;
 
-  void on_update(TinyGPSPlus &tiny_gps) override;
+  void on_update(const gps::GPSData &data) override;
 
  protected:
   void apply_pps_correction_();
