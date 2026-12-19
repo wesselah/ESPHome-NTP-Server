@@ -133,3 +133,4 @@ external_components:
 
 See [`nts-32.yaml`](nts-32.yaml) for a complete working configuration using the WT32-ETH01
 with LAN8720 Ethernet and GPS PPS on GPIO39.
+UPDATE: 19-12-2026  now works with esphome 2026.12
