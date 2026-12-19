@@ -124,7 +124,7 @@ ntp_server:
 external_components:
   source:
     type: git
-    url: https://github.com/gdave44/ESPHome-NTP-Server
+    url: [https://github.com/wesselah/ESPHome-NTP-Server]
   refresh: 30s
   components: [ ntp_server ]
 ```
