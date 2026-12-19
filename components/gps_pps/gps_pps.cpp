@@ -136,21 +136,22 @@ void GPSPPSTime::apply_pps_correction_() {
            (long long) this->last_drift_us_);
 }
 
-void GPSPPSTime::on_update(TinyGPSPlus &tiny_gps) {
-  if (!tiny_gps.time.isValid() || !tiny_gps.date.isValid() ||
-      tiny_gps.date.year() < 2025) {
+void GPSPPSTime::on_update(const gps::GPSData &data) {
+  // ESPHome 2026.12+ uses its own NMEA parser (GPSData) instead of TinyGPSPlus.
+  // Only act on a sentence that actually carried a time and a date (RMC).
+  if (!data.is_updated(gps::GPS_FIELD_TIME) || !data.is_updated(gps::GPS_FIELD_DATE) || data.year < 2025) {
     return;
   }
 
   ESPTime val{};
-  val.year = tiny_gps.date.year();
-  val.month = tiny_gps.date.month();
-  val.day_of_month = tiny_gps.date.day();
+  val.year = data.year;
+  val.month = data.month;
+  val.day_of_month = data.day;
   val.day_of_week = 1;
   val.day_of_year = 1;
-  val.hour = tiny_gps.time.hour();
-  val.minute = tiny_gps.time.minute();
-  val.second = tiny_gps.time.second();
+  val.hour = data.hour;
+  val.minute = data.minute;
+  val.second = data.second;
   val.recalc_timestamp_utc(false);
 
   this->gps_time_valid_ = true;
