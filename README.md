@@ -60,7 +60,7 @@ ntp_server:
 external_components:
   source:
     type: git
-    url: https://github.com/gdave44/ESPHome-NTP-Server
+    url: [https://github.com/wesselah/ESPHome-NTP-Server]   #  needed for esphome 2026.12
   refresh: 30s
   components: [ ntp_server, gps_pps ]
 ```
